@@ -1,8 +1,14 @@
-import { render, screen } from '@testing-library/react';
-import App from './App';
+//Install
+import { render, screen } from "@testing-library/react";
+//Install
+import App from "./App";
 
-test('renders learn react link', () => {
+//Element
+test("renders learn react link", () => {
+  //Element
   render(<App />);
+  //Element
   const linkElement = screen.getByText(/learn react/i);
+  //Element
   expect(linkElement).toBeInTheDocument();
 });

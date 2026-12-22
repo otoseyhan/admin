@@ -1,0 +1,197 @@
+//Install
+import React, { useState, useEffect } from "react";
+//Install
+import Axios from "axios";
+//Install
+import { Container, Row, Col } from "react-bootstrap";
+//Install
+import Editor from "react-quill-new";
+//Install
+import "react-quill-new/dist/quill.snow.css";
+
+//Element
+function New() {
+    //Element
+    const [Data, SETData] = useState({ ID: "", Title: "", Description: "", Context: "", Category: "", Time: "" })
+    //Element
+    let Day = new Date()
+    //Element
+    let Now = Day.toLocaleDateString("tr-TR")
+    //Element
+    useEffect(() => {
+        //Element
+        SETData(prev => ({
+            ...prev,
+            //Element
+            Time: Now,
+            //Element
+            Category: "1"
+        }))
+    }, [])
+    //Element
+    const Submit = async (e) => {
+        //Element
+        e.preventDefault()
+        //Element
+        const Image = sessionStorage.getItem("Image_0")
+        //Element
+        const { Title, Description, Context, Category, Time } = Data
+        //Element
+        try {
+            //Element
+            const Fetch = await Axios.post("https://otoseyhan.com/api/v1/resource/blog/add", {
+                //Element
+                Title,
+                //Element
+                Description,
+                //Element
+                Image,
+                //Element
+                Context,
+                //Element
+                Category,
+                //Element
+                Time
+            })
+            //Element
+            if (Fetch.status === 200) {
+                //Element
+                window.location.href = "/blog-order"
+            }
+        } catch (error) {
+            //Element
+            console.log(error)
+        }
+    }
+    //Element
+    const Content = React.createElement("div", { className: "float-start w-100 position-relative d93oi9" },
+        //Element
+        React.createElement("div", { className: "float-start w-100 p-0 pb-3 m-0 c971b1" },
+            //Element
+            React.createElement("h1", { className: "float-start w-100 p-0 m-0 uh0823" },
+                //Element
+                "Blog"
+            )
+        ),
+        //Element
+        React.createElement("div", { className: "float-start w-100 p-0 m-0 ix0q18" },
+            //Element
+            React.createElement("form", { className: "float-start w-100 p-0 m-0 mt-3 v2g96a", onSubmit: Submit },
+                //Element
+                React.createElement(Row, {},
+                    //Element
+                    React.createElement(Col, { md: 4 },
+                        //Element
+                        React.createElement("div", { className: "float-start w-100 p-0 m-0 c79t31" },
+                            //Element
+                            React.createElement("span", { className: "float-start w-100 p-0 m-0 y944m5" },
+                                //Element
+                                "ID"
+                            ),
+                            //Element
+                            React.createElement("input", { className: "float-start w-100 p-0 ps-3 pe-3 m-0 mt-2 x174vk", defaultValue: "0", type: "text", required: true, disabled: true })
+                        )
+                    ),
+                    //Element
+                    React.createElement(Col, { md: 4 },
+                        //Element
+                        React.createElement("div", { className: "float-start w-100 p-0 m-0 c79t31" },
+                            //Element
+                            React.createElement("span", { className: "float-start w-100 p-0 m-0 y944m5" },
+                                //Element
+                                "Tarih"
+                            ),
+                            //Element
+                            React.createElement("input", { className: "float-start w-100 p-0 ps-3 pe-3 m-0 mt-2 x174vk", type: "text", defaultValue: Now, onChange: (e) => SETData(prev => ({ ...prev, Time: e.target.value })), required: true, disabled: true })
+                        )
+                    ),
+                    //Element
+                    React.createElement(Col, { md: 4 },
+                        //Element
+                        React.createElement("div", { className: "float-start w-100 p-0 m-0 c79t31" },
+                            //Element
+                            React.createElement("span", { className: "float-start w-100 p-0 m-0 y944m5" },
+                                //Element
+                                "Yazar"
+                            ),
+                            //Element
+                            React.createElement("input", { id: "Web_M8EL55", name: "Web_M8EL55", className: "float-start w-100 p-0 ps-3 pe-3 m-0 mt-2 x174vk", type: "text", defaultValue: "Admin", required: true, disabled: true })
+                        )
+                    ),
+                    //Element
+                    React.createElement(Col, { md: 12 },
+                        //Element
+                        React.createElement("div", { className: "float-start w-100 p-0 m-0 mt-3 c79t31" },
+                            //Element
+                            React.createElement("span", { className: "float-start w-100 p-0 m-0 y944m5" },
+                                //Element
+                                "Blog Başlığı"
+                            ),
+                            //Element
+                            React.createElement("input", { className: "float-start w-100 p-0 ps-3 pe-3 m-0 mt-2 x174vk", type: "text", onChange: (e) => SETData(prev => ({ ...prev, Title: e.target.value })), required: true })
+                        )
+                    ),
+                    //Element
+                    React.createElement(Col, { md: 12 },
+                        //Element
+                        React.createElement("div", { className: "float-start w-100 p-0 m-0 mt-3 c79t31" },
+                            //Element
+                            React.createElement("span", { className: "float-start w-100 p-0 m-0 y944m5" },
+                                //Element
+                                "Özet Bilgi"
+                            ),
+                            //Element
+                            React.createElement("textarea", { className: "float-start w-100 p-0 ps-3 pe-3 pt-3 pb-3 m-0 mt-2 a49170", rows: "5", cols: "20", onChange: (e) => SETData(prev => ({ ...prev, Description: e.target.value })), required: true })
+                        )
+                    ),
+                    //Element
+                    React.createElement(Col, { md: 12 },
+                        //Element
+                        React.createElement("div", { className: "float-start w-100 p-0 m-0 mt-3 c79t31" },
+                            //Element
+                            React.createElement("span", { className: "float-start w-100 p-0 m-0 y944m5" },
+                                //Element
+                                "Açıklama"
+                            ),
+                            //Element
+                            React.createElement(Editor, { className: "float-start w-100 mt-2 editor", value: Data.Context ?? "", onChange: (value) => SETData(prev => ({ ...prev, Context: value })), style: { minHeight: '250px' } })
+                        )
+                    ),
+                    //Element
+                    React.createElement(Col, { md: 12 },
+                        //Element
+                        React.createElement("div", { className: "float-start w-100 p-0 m-0 mt-3 c79t31" },
+                            //Element
+                            React.createElement("span", { className: "float-start w-100 p-0 m-0 y944m5" },
+                                //Element
+                                "Kategori"
+                            ),
+                            //Element
+                            React.createElement("select", { className: "float-start w-100 p-0 ps-3 pe-3 m-0 mt-2 position-relative f972xq", defaultValue: "1", onChange: (e) => SETData(prev => ({ ...prev, Category: e.target.value })) },
+                                //Element
+                                React.createElement("option", { value: "1" },
+                                    //Element
+                                    "Blog"
+                                )
+                            )
+                        )
+                    ),
+                    //Element
+                    React.createElement("div", { className: "float-start w-100 p-0 m-0 mt-4 c79t31" },
+                        //Element
+                        React.createElement("button", { className: "float-start w-100 p-0 m-0 text-center z4256t", type: "submit" },
+                            //Element
+                            "Gönder"
+                        )
+                    )
+                )
+            )
+        )
+    )
+    //Element
+    return (
+        Content
+    )
+}
+//Element
+export default New;
